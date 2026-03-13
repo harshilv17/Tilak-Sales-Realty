@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-midnight: #1a1a2e;
+  --color-brand-gold: #c9a84c;
+  --color-brand-ivory: #f9f6f0;
+  --color-brand-surface: #ffffff;
+  --color-brand-text-dark: #1c1c1c;
+  --color-brand-text-muted: #6b6b6b;
+  --color-brand-champagne: #e8d9b5;
+
+  --font-display: var(--font-cormorant);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-montserrat);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-brand-ivory);
+  --foreground: var(--color-brand-text-dark);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Aesthetic Overrides */
+::selection {
+  background-color: rgba(201, 168, 76, 0.3); /* Gold with opacity */
+  color: var(--color-brand-midnight);
+}
+
+/* Custom Hide Scrollbar implementation if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
